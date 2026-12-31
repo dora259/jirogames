@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JIRO GAMES | 陸上ゲーム「BEAM OF LIGHT」</title>
+<meta name="description" content="スマホのブラウザで遊べる無料の3D陸上競技ゲーム「BEAM OF LIGHT」の公式サイトです。">
+<link rel="canonical" href="https://jirogames.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BEAM OF LIGHT | JIRO GAMES">
+<meta property="og:description" content="スマホで遊べる無料の3D陸上競技ゲーム。">
+<meta property="og:url" content="https://jirogames.com/">
+<meta property="og:image" content="https://jirogames.com/img/finish.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="img/icon-192-v2.png">
+<link rel="apple-touch-icon" href="img/icon-180-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070a;--amb:#ffb52e;--grn:#7dff8a;--red:#ff3b30;--line:#3a4048;--dim:#a9b2a9;
+--led:#0a0d0a radial-gradient(#ffffff14 1px,#0000 1.6px) 0 0/4px 4px;--dot:'DotGothic16','Hiragino Kaku Gothic ProN',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:#f3f5f1;font:16px/1.85 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif}
+a{color:var(--grn);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.w{max-width:960px;margin:0 auto;padding:0 18px}
+header .w{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+header a{color:#fff;text-decoration:none;font:15px var(--dot);padding:12px 0}
+header .n{color:var(--dim)}
+/* 写真判定: ゴールの瞬間に赤い線 */
+.hero{position:relative;overflow:hidden}
+.hero img{width:100%;height:clamp(230px,62vw,600px);object-fit:cover;object-position:58% 60%}
+.hero .pic{position:relative}
+.hero .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(#05070a00 62%,var(--bg))}
+.hero i{position:absolute;z-index:1;top:0;bottom:0;left:88%;width:2px;background:var(--red)}
+.hero .t{position:relative;z-index:2;margin-top:-14px}
+h1{margin:0;font:400 clamp(38px,10.5vw,84px)/1.05 var(--dot);border-left:8px solid var(--red);padding-left:14px}
+.hero p{margin:12px 0 18px;font:18px/1.6 var(--dot)}
+.go{display:inline-block;background:var(--amb);color:#111;text-decoration:none;font:20px var(--dot);padding:14px 26px;border-radius:7px}
+.go:active{background:#ffd27a}
+.free{display:block;margin-top:10px;color:#d4dad2;font-size:13px}
+section{padding:52px 0 0}
+h2{font:400 26px/1.4 var(--dot);color:var(--amb);margin:0 0 14px}
+h3{font:400 19px/1.5 var(--dot);margin:0 0 4px}
+p{margin:0 0 14px;max-width:38em}
+/* 種目: スタートリストの電光掲示板 */
+.board{background:var(--led);border:3px solid #555d66;border-radius:8px;font:18px/1.5 var(--dot);margin:0;padding:6px 14px;list-style:none}
+.board li{display:grid;grid-template-columns:4.6em 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.board li:last-child{border:0}
+.board b{font-weight:400;color:var(--amb)}
+.board span{color:#e8ede6;font-size:16px}
+.modes{display:grid;gap:26px}
+.modes p{margin:0;color:#d5dbd3}
+.modes div{border-top:2px solid var(--line);padding-top:14px}
+figure{margin:0 0 20px}
+figure img{width:100%;border-radius:8px}
+figcaption{color:var(--dim);font-size:13px;margin-top:6px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font:17px/1.6 var(--dot)}
+details p{color:#d5dbd3}
+ol{padding-left:1.4em;margin:0 0 18px}
+li::marker{color:var(--amb)}
+footer{margin-top:60px;border-top:2px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px}
+footer a{display:inline-block;margin:0 18px 6px 0;padding:6px 0}
+@media(min-width:720px){.hero .t{margin-top:-150px}.modes{grid-template-columns:1fr 1fr}.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.two figure{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="./">JIRO GAMES</a><a class="n" href="#how">遊び方</a></div></header>
+<main>
+<div class="hero">
+  <div class="pic"><img src="img/finish.jpg" width="1688" height="780" alt="100mのゴール直前を走る選手たち。奥の時計は10秒44">
+  <i></i></div>
+  <div class="t"><div class="w">
+    <h1>BEAM OF LIGHT</h1>
+    <p>3D陸上競技ゲーム</p>
+    <a class="go" href="https://bol.jirogames.com/">無料で遊ぶ</a>
+    <span class="free">iPhone・Android対応。ストアは使いません</span>
+  </div></div>
+</div>
+
+<section><div class="w two">
+  <div>
+    <h2>連打だけじゃ勝てない！</h2>
+    <p>画面をタップするたびに、選手の足が1歩出ます。速く叩きすぎると体力がなくなり、遅いと加速できません。大事なのは、自分の選手に合ったリズムを最後まで守ることです。</p>
+    <p>号砲への反応、前傾からの加速、終盤の粘り、ゴール前のトルソー。本物の短距離走と同じところで、0秒01の差がつきます。</p>
+  </div>
+  <figure><img src="img/run.jpg" width="1688" height="780" loading="lazy" alt="100mの中盤を競り合う選手たち"><figcaption>100m 中盤</figcaption></figure>
+</div></section>
+
+<section><div class="w">
+  <h2>種目</h2>
+  <ul class="board">
+    <li><b>60m</b><span>スタートと加速だけの勝負</span></li>
+    <li><b>100m</b><span>最初の30mは、適正のリズムを崩さない</span></li>
+    <li><b>150m</b><span>100mの速さを、あと50m保てるか</span></li>
+    <li><b>200m</b><span>力まず入る。体力の配分がすべて</span></li>
+    <li><b>110mH</b><span>ハードルの手前で上にスライドして跳ぶ</span></li>
+    <li><b>4×100mR</b><span>輪が金色になった瞬間にバトンを渡す</span></li>
+    <li><b>走幅跳</b><span>踏切板ぎりぎりまで、速さを落とさない</span></li>
+  </ul>
+</div></section>
+
+<section><div class="w">
+  <h2>モード</h2>
+  <div class="modes">
+    <div><h3>育成</h3><p>高校3年間で、1人の選手を育てます。練習の選び方で能力が変わり、引退した選手はほかのモードでも走れます。</p></div>
+    <div><h3>大会</h3><p>全国中学選手権から世界大会まで。予選、準決勝、決勝を勝ち上がります。</p></div>
+    <div><h3>段位戦</h3><p>ブロンズからレジェンドまで7つの段位。上がるほど相手が速くなります。</p></div>
+    <div><h3>部屋レース</h3><p>4けたの番号を決めて、友達と同じレースを走ります。</p></div>
+    <div><h3>月間シーズン</h3><p>毎月新しく始まるランキング。前の月の記録に関係なく、全員が同じところから競えます。</p></div>
+    <div><h3>ゴースト</h3><p>自分やフレンドの自己ベストの走りが、となりで一緒に走ります。</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="w">
+    <h2>遊び方</h2>
+    <ol>
+      <li>iPhoneはSafari、AndroidはChromeで <a href="https://bol.jirogames.com/">bol.jirogames.com</a> を開く</li>
+      <li>メニューから「ホーム画面に追加」を選ぶ</li>
+      <li>ホーム画面にできた「BOL」のアイコンから開く</li>
+      <li>スマホを横にして、名前を決めたらスタート</li>
+    </ol>
+    <p>走るときは、画面のどこをタップしてもかまいません。「セット」の間に触ると不正スタート（FS）で失格です。</p>
+</div></section>
+
+<section><div class="w">
+  <h2>よくある質問</h2>
+  <details><summary>お金はかかりますか？</summary><p>無料で遊べます。通信料はご自身の負担になります。</p></details>
+  <details><summary>機種を変えても続けられますか？</summary><p>はい。ゲームの「設定」にある復元コードを控えておくと、新しいスマホでも同じ記録から続けられます。コードはほかの人に教えないでください。</p></details>
+  <details><summary>前の住所（dora259.github.io）で遊んでいました</summary><p>前のアプリを開くと「引っ越しのお知らせ」が出ます。出てきたコードを新しいアプリに入れると、記録も選手もそのまま移せます。</p></details>
+  <details><summary>名前は本名ですか？</summary><p>本名や学校名は入れないでください。名前と所属は、ほかのプレイヤーにも表示されます。</p></details>
+  <details><summary>動きが重いです</summary><p>省電力モード（iPhoneは低電力モード）をオフにすると、軽くなることがあります。</p></details>
+</div></section>
+</main>
+<footer><div class="w">
+  <a href="https://bol.jirogames.com/">BEAM OF LIGHTで遊ぶ</a><a href="https://bol.jirogames.com/privacy.html">プライバシーポリシー</a><a href="mailto:jirogames35@gmail.com">お問い合わせ</a>
+  <div>© 2026 JIRO GAMES</div>
+</div></footer>
+</body>
+</html>
