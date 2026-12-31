@@ -70,9 +70,27 @@ li::marker{color:var(--amb)}
 footer{margin-top:60px;border-top:2px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px}
 footer a{display:inline-block;margin:0 18px 6px 0;padding:6px 0}
 @media(min-width:720px){.hero .t{margin-top:-150px}.modes{grid-template-columns:1fr 1fr}.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.two figure{margin:0}}
+/* TikTokなどのアプリの中で開いた人には、ボタンの代わりに開き方を出す */
+.app{display:none}.inapp .app{display:block}.inapp .web{display:none}
+.openin{max-width:560px;background:var(--led);border:3px solid #555d66;border-radius:8px;padding:13px 16px;font:17px/1.7 var(--dot)}
+.openin b{font-weight:400;font-size:21px;color:var(--amb);display:block}
+.openin span.k{color:var(--grn)}
+/* 遊ぶまでの3コマ */
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px}
+.steps li{background:var(--led);border:2px solid #555d66;border-radius:8px;padding:10px 6px 9px;text-align:center;font:14px/1.45 var(--dot)}
+.steps .pic3{height:54px;display:flex;align-items:center;justify-content:center;margin-bottom:7px}
+.steps svg{width:44px;height:44px;fill:none;stroke:var(--grn);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps img{width:50px;height:50px;border-radius:11px}
+.steps em{font-style:normal;color:var(--amb);display:block}
+.and{display:none}.android .and{display:inline}.android .ios{display:none}
 </style>
 </head>
 <body>
+<script>
+(function(){var u=navigator.userAgent||'',c=document.documentElement.classList;
+if(/Android/i.test(u))c.add('android');
+if(/\bLine\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|TikTok|musical_ly|Bytedance|trill_/i.test(u))c.add('inapp');})();
+</script>
 <header><div class="w"><a href="./">JIRO GAMES</a><a class="n" href="#how">遊び方</a></div></header>
 <main>
 <div class="hero">
@@ -81,8 +99,14 @@ footer a{display:inline-block;margin:0 18px 6px 0;padding:6px 0}
   <div class="t"><div class="w">
     <h1>BEAM OF LIGHT</h1>
     <p>3D陸上競技ゲーム</p>
-    <a class="go" href="https://bol.jirogames.com/">無料で遊ぶ</a>
+    <a class="go web" href="https://bol.jirogames.com/">無料で遊ぶ</a>
+    <div class="app openin"><b>無料で遊べます</b>画面のすみの <span class="k">…</span> から「<span class="k"><span class="ios">Safari</span><span class="and">Chrome</span>で開く</span>」を選んでね</div>
     <span class="free">iPhone・Android対応。ストアは使いません</span>
+    <ol class="steps" aria-label="遊ぶまでの手順">
+      <li><div class="pic3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6 6.500h.01M9 6.500h.01M10 12.500l5 2.500-5 2.500z"/></svg></div><em>1</em><span class="web">「無料で<br>遊ぶ」を押す</span><span class="app"><span class="ios">Safari</span><span class="and">Chrome</span>で<br>開く</span></li>
+      <li><div class="pic3"><svg class="and" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M12 5h.01M12 12h.01M12 19h.01"/></svg><svg class="ios" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3M8.500 6.500L12 3l3.500 3.500M8 10H6v11h12V10h-2"/></svg></div><em>2</em>ホーム画面に<br>追加</li>
+      <li><div class="pic3"><img src="img/icon-192-v2.png" width="50" height="50" alt="BOLのアイコン"></div><em>3</em>アイコン<br>から開く</li>
+    </ol>
   </div></div>
 </div>
 
@@ -123,8 +147,8 @@ footer a{display:inline-block;margin:0 18px 6px 0;padding:6px 0}
 <section id="how"><div class="w">
     <h2>遊び方</h2>
     <ol>
-      <li>iPhoneはSafari、AndroidはChromeで <a href="https://bol.jirogames.com/">bol.jirogames.com</a> を開く</li>
-      <li>メニューから「ホーム画面に追加」を選ぶ</li>
+      <li><span class="ios">Safari</span><span class="and">Chrome</span>で <a href="https://bol.jirogames.com/">bol.jirogames.com</a> を開く</li>
+      <li><span class="ios">共有ボタン（□に↑）</span><span class="and">右上の「⋮」</span>から「ホーム画面に追加」を選ぶ</li>
       <li>ホーム画面にできた「BOL」のアイコンから開く</li>
       <li>スマホを横にして、名前を決めたらスタート</li>
     </ol>
